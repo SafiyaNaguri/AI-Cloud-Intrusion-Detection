@@ -1,3 +1,4 @@
+
 # Python
 __pycache__/
 *.py[cod]
@@ -9,7 +10,7 @@ env/
 .env
 .env.*
 
-# SQLite database
+# SQLite databases
 *.db
 *.sqlite
 *.sqlite3
@@ -23,7 +24,7 @@ dist/
 *.log
 npm-debug.log*
 
-# IDE and OS
+# IDE and operating system
 .vscode/
 .idea/
 .DS_Store
