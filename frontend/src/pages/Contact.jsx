@@ -1,4 +1,4 @@
-
+﻿
 import React, { useState } from 'react';
 import {
   Mail,
@@ -26,7 +26,7 @@ const Contact = () => {
 
     try {
       const response = await fetch(
-        'http://127.0.0.1:5000/api/contact',
+        'https://ai-cloud-intrusion-detection-ygkh.vercel.app/api/contact',
         {
           method: 'POST',
           headers: {
@@ -234,3 +234,4 @@ const Contact = () => {
 };
 
 export default Contact;
+

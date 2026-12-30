@@ -1,9 +1,9 @@
-
+﻿
 import React, { useState } from 'react';
 import { Cpu, Play, Sliders, ShieldAlert, CheckCircle, AlertOctagon } from 'lucide-react';
 import './MainFunction.css';
 
-const API_URL = 'http://127.0.0.1:5000/api/analyze';
+const API_URL = 'https://ai-cloud-intrusion-detection-ygkh.vercel.app/api/analyze';
 
 const PRESETS = {
   ddos: {
@@ -557,7 +557,7 @@ const MainFunction = () => {
                   </div>
 
                   <div className="audit-math font-mono text-cyan">
-                    R = min(1, Asset Criticality × Severity Weight ×
+                    R = min(1, Asset Criticality Ã— Severity Weight Ã—
                     Heuristic Score)
                   </div>
 
@@ -621,3 +621,4 @@ const MainFunction = () => {
 };
 
 export default MainFunction;
+

@@ -1,4 +1,4 @@
-
+﻿
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   BarChart3,
@@ -25,7 +25,7 @@ import {
 
 import './Dashboard.css';
 
-const API_BASE = 'http://127.0.0.1:5000';
+const API_BASE = 'https://ai-cloud-intrusion-detection-ygkh.vercel.app';
 
 const PIE_COLORS = ['#ef4444', '#f59e0b', '#00f2fe', '#8b5cf6'];
 
@@ -980,3 +980,4 @@ const Dashboard = () => {
 };
 
 export default Dashboard;
+

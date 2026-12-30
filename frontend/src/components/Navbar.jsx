@@ -1,4 +1,4 @@
-
+﻿
 import React, { useState, useEffect } from 'react';
 import { NavLink, Link } from 'react-router-dom';
 import {
@@ -15,7 +15,7 @@ import {
 
 import './Navbar.css';
 
-const API_BASE = 'http://127.0.0.1:5000';
+const API_BASE = 'https://ai-cloud-intrusion-detection-ygkh.vercel.app';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -399,3 +399,4 @@ const Navbar = () => {
 };
 
 export default Navbar;
+
