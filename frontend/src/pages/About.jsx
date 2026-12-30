@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import React from 'react';
 import {
   Info,
   BookOpen,
@@ -8,14 +8,41 @@ import {
   AlertTriangle
 } from 'lucide-react';
 
-import fig1 from '../assets/fig1_conceptual_pipeline.png';
-import fig2 from '../assets/fig2_system_architecture.png';
-import fig3 from '../assets/fig3_algorithm_flowchart.png';
-
 import './About.css';
 
 const About = () => {
-  const [activeDiagram, setActiveDiagram] = useState('fig1');
+  const workflow = [
+    {
+      number: '01',
+      title: 'Traffic Input',
+      description:
+        'Network-flow information is submitted through the backend API.'
+    },
+    {
+      number: '02',
+      title: 'Rule-Based Analysis',
+      description:
+        'The backend evaluates supplied traffic attributes using heuristic rules.'
+    },
+    {
+      number: '03',
+      title: 'Risk Assessment',
+      description:
+        'A heuristic score and threat severity are assigned to the submitted traffic.'
+    },
+    {
+      number: '04',
+      title: 'Incident Management',
+      description:
+        'Security events are recorded and displayed through the dashboard.'
+    },
+    {
+      number: '05',
+      title: 'Response Workflow',
+      description:
+        'Application-level firewall-rule records can be managed through the interface.'
+    }
+  ];
 
   return (
     <div className="about-page page-container">
@@ -42,13 +69,11 @@ const About = () => {
 
         {/* Project Overview */}
         <div className="abstract-card glass-card">
-
           <div className="abstract-header">
             <BookOpen className="text-cyan" size={24} />
 
             <div>
               <h3>Project Overview</h3>
-
               <span className="text-muted text-xs">
                 Cloud Security | Traffic Analysis | Risk Assessment
               </span>
@@ -62,22 +87,17 @@ const About = () => {
             application platform.
 
             The system accepts network-flow information
-            through an API and evaluates the supplied
-            traffic attributes using rule-based heuristics.
+            through an API and evaluates supplied traffic
+            attributes using rule-based heuristics.
 
-            Based on the analysis, it assigns a threat
-            severity and risk score to help identify
+            Based on the analysis, it assigns threat severity
+            and a heuristic risk score to help identify
             potentially suspicious activities.
 
             The application maintains incident records,
             provides firewall-rule management records,
             and presents security information through
             an interactive administrative dashboard.
-
-            The project aims to demonstrate how traffic
-            analysis, risk assessment, incident management,
-            and response workflows can be integrated
-            into a single cloud security application.
           </blockquote>
 
           <div className="abstract-meta">
@@ -94,7 +114,6 @@ const About = () => {
         <div className="about-split-grid mt-xl">
 
           <div className="card-box glass-card card-problem">
-
             <div className="card-icon text-rose">
               <AlertTriangle size={24} />
             </div>
@@ -129,7 +148,6 @@ const About = () => {
           </div>
 
           <div className="card-box glass-card card-solution">
-
             <div className="card-icon text-emerald">
               <CheckCircle2 size={24} />
             </div>
@@ -168,12 +186,10 @@ const About = () => {
               </li>
             </ul>
           </div>
-
         </div>
 
         {/* Technology Stack */}
         <div className="base-paper-card glass-card mt-xl">
-
           <div className="paper-badge">
             <Layers size={16} />
             Technology Stack
@@ -201,106 +217,53 @@ const About = () => {
             <strong>Analysis:</strong> Rule-based
             traffic classification and risk scoring.
           </div>
-
         </div>
 
-        {/* Architecture Diagrams */}
+        {/* Application Workflow */}
         <div className="diagram-viewer glass-card mt-xl">
 
-          <div className="diagram-nav">
+          <div className="abstract-header">
+            <Layers className="text-cyan" size={24} />
 
-            <button
-              className={`diag-btn ${
-                activeDiagram === 'fig1' ? 'active' : ''
-              }`}
-              onClick={() => setActiveDiagram('fig1')}
-            >
-              Figure 1: Conceptual Overview
-            </button>
+            <div>
+              <h3>Application Workflow</h3>
 
-            <button
-              className={`diag-btn ${
-                activeDiagram === 'fig2' ? 'active' : ''
-              }`}
-              onClick={() => setActiveDiagram('fig2')}
-            >
-              Figure 2: System Architecture
-            </button>
-
-            <button
-              className={`diag-btn ${
-                activeDiagram === 'fig3' ? 'active' : ''
-              }`}
-              onClick={() => setActiveDiagram('fig3')}
-            >
-              Figure 3: Decision Flowchart
-            </button>
-
+              <span className="text-muted text-xs">
+                How AegisCloud AI processes submitted traffic
+              </span>
+            </div>
           </div>
 
           <div className="diagram-display">
+            <div className="workflow-list">
 
-            {activeDiagram === 'fig1' && (
-              <div className="diagram-item">
+              {workflow.map((step) => (
+                <div
+                  className="workflow-step"
+                  key={step.number}
+                >
+                  <div className="workflow-number">
+                    {step.number}
+                  </div>
 
-                <img
-                  src={fig1}
-                  alt="AegisCloud AI conceptual workflow"
-                  className="diagram-img"
-                />
+                  <div className="workflow-content">
+                    <h4>{step.title}</h4>
+                    <p>{step.description}</p>
+                  </div>
+                </div>
+              ))}
 
-                <p className="diagram-caption">
-                  <strong>Figure 1:</strong>
-                  Conceptual workflow illustrating
-                  traffic input, security analysis,
-                  risk assessment, incident recording,
-                  and response management.
-                </p>
-
-              </div>
-            )}
-
-            {activeDiagram === 'fig2' && (
-              <div className="diagram-item">
-
-                <img
-                  src={fig2}
-                  alt="AegisCloud AI application architecture"
-                  className="diagram-img"
-                />
-
-                <p className="diagram-caption">
-                  <strong>Figure 2:</strong>
-                  Conceptual architecture illustrating
-                  the frontend interface, backend API,
-                  traffic analysis, local database,
-                  and security monitoring components.
-                </p>
-
-              </div>
-            )}
-
-            {activeDiagram === 'fig3' && (
-              <div className="diagram-item">
-
-                <img
-                  src={fig3}
-                  alt="AegisCloud AI decision flowchart"
-                  className="diagram-img"
-                />
-
-                <p className="diagram-caption">
-                  <strong>Figure 3:</strong>
-                  Decision workflow illustrating
-                  traffic evaluation, risk assessment,
-                  severity classification, and
-                  response workflow selection.
-                </p>
-
-              </div>
-            )}
-
+            </div>
           </div>
+
+          <p className="diagram-caption">
+            <strong>Note:</strong> This workflow represents
+            the application's current API-based,
+            rule-driven implementation. It does not
+            represent live packet capture or automatic
+            operating-system firewall enforcement.
+          </p>
+
         </div>
 
       </div>
