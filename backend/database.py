@@ -22,10 +22,15 @@ import uuid
 # Database configuration
 # ---------------------------------------------------------
 
-DB_PATH = os.path.join(
-    os.path.dirname(os.path.abspath(__file__)),
-    "cloud_security.db"
-)
+if os.environ.get("VERCEL") == "1":
+    # Vercel serverless: temporary writable storage
+    DB_PATH = "/tmp/cloud_security.db"
+else:
+    # Local development: project database
+    DB_PATH = os.path.join(
+        os.path.dirname(os.path.abspath(__file__)),
+        "cloud_security.db"
+    )
 
 
 def get_connection():
